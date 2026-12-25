@@ -44,14 +44,15 @@ jobs:
             mingw-w64-ucrt-x86_64-gtk4
             mingw-w64-ucrt-x86_64-libadwaita
             mingw-w64-ucrt-x86_64-angleproject
-            mingw-w64-ucrt-x86_64-gettext
+            mingw-w64-ucrt-x86_64-gettsext
             mingw-w64-ucrt-x86_64-rust
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
 
       - name: Build Rnote installer
         shell: msys2 {0}
         run: |
-          rustup toolchain install stable-gnu
-          rustup default stable-gnu
           meson setup --prefix=C:/msys64/ucrt64 -Dprofile=default -Dcli=true -Dwin-build-environment-path=C:/msys64/ucrt64 build
           meson compile -C build
           meson compile rnote-gmo -C build
