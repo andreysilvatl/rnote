@@ -17,6 +17,11 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Setup Inno Setup
+        run: |
+          choco install innosetup --yes --no-progress
+          echo "C:\Program Files (x86)\Inno Setup 6" >> $env:GITHUB_PATH
+
       - name: Setup MSYS2
         uses: msys2/setup-msys2@v2
         with:
