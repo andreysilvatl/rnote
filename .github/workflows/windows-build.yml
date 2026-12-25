@@ -56,7 +56,8 @@ jobs:
       - name: Build Rnote installer
         shell: msys2 {0}
         run: |
-          meson setup --prefix=C:/msys64/ucrt64 -Dprofile=default -Dcli=true -Dwin-build-environment-path=C:/msys64/ucrt64 build
+          MSYS2_PREFIX="$(cygpath -m "$MINGW_PREFIX")"
+          meson setup --prefix="$MSYS2_PREFIX" -Dprofile=default -Dcli=true -Dwin-build-environment-path="$MSYS2_PREFIX" build
           meson compile -C build
           meson compile rnote-gmo -C build
           meson compile build-installer -C build
