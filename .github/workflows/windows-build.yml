@@ -62,6 +62,7 @@ jobs:
         shell: msys2 {0}
         run: |
           MSYS2_PREFIX="$(cygpath -m "$MINGW_PREFIX")"
+          export PATH="$PATH:/c/Program Files (x86)/Inno Setup 6"
           meson setup --prefix="$MSYS2_PREFIX" -Dprofile=default -Dcli=true -Dwin-build-environment-path="$MSYS2_PREFIX" build
           meson compile -C build
           meson compile rnote-gmo -C build
