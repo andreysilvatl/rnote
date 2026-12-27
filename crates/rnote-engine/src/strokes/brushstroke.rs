@@ -35,7 +35,7 @@ impl Content for BrushStroke {
     ) -> Result<GeneratedContentImages, anyhow::Error> {
         /// The threshold of the image size on either axis.
         /// When below it the stroke is rendered as a single image
-        const IMAGES_SIZE_THRESHOLD: f64 = 1000.0;
+        const IMAGES_SIZE_THRESHOLD: f64 = 0.0;
         /// The threshold of the stroke width in relation to either bound axis.
         /// When above it the stroke is rendered as a single image
         const IMAGES_STROKE_WIDTH_BOUNDS_THRESHOLD: f64 = 0.2;
